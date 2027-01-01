@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Project — Architectural Design &amp; Construction</title>
+    <link href="src/output.css" rel="stylesheet">
+</head>
+
+<body class="antialiased overflow-x-hidden">
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-50 bg-[#2B2B2B]/95 backdrop-blur-sm border-b border-white/5">
+        <div class="max-w-[1200px] mx-auto px-5 lg:px-8 h-14 lg:h-20 flex items-center justify-between">
+            <a href="#home" class="text-white text-[20px] lg:text-[24px] font-bold tracking-tight">
+                Logo
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-10 text-[16px] font-medium text-[#C4C4C4]">
+                <a href="#home" class="text-white font-semibold hover:text-[#60BBEE] transition-colors">Home</a>
+                <a href="#services" class="hover:text-white transition-colors">Services</a>
+                <a href="#team" class="hover:text-white transition-colors">Find a Team</a>
+                <a href="#about" class="hover:text-white transition-colors">About Us</a>
+                <a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a>
+                <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+            </nav>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+                class="lg:hidden p-1.5 rounded-md hover:bg-white/10 transition-colors cursor-pointer">
+                <img src="Assets/🦆 icon _menu_.svg" alt="Menu" class="w-6 h-6">
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <nav id="mobile-menu"
+            class="hidden lg:hidden bg-[#2B2B2B] border-t border-white/10 px-5 py-4 flex-col gap-3 text-[15px] font-medium text-[#C4C4C4]">
+            <a href="#home" class="text-white font-semibold py-1">Home</a>
+            <a href="#services" class="hover:text-white py-1">Services</a>
+            <a href="#team" class="hover:text-white py-1">Find a Team</a>
+            <a href="#about" class="hover:text-white py-1">About Us</a>
+            <a href="#portfolio" class="hover:text-white py-1">Portfolio</a>
+            <a href="#contact" class="hover:text-white py-1">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero & Experience Section -->
+        <section id="home" class="black-grad pt-10 lg:pt-14 relative overflow-hidden">
+            <div class="max-w-[1200px] mx-auto lg:px-8">
+                <div class="lg:grid lg:grid-cols-12 lg:items-end lg:gap-6">
+                    <!-- Hero Text Column -->
+                    <div class="flex flex-col px-5 lg:px-0 lg:col-span-6 lg:pb-16 lg:self-center">
+                        <h1
+                            class="text-[24px] sm:text-[36px] lg:text-[52px] xl:text-[60px] font-medium text-white leading-[1.25] pb-3 lg:pb-6">
+                            We Provide <br>Architectural design <br>and Construction
+                        </h1>
+
+                        <p
+                            class="text-[#C4C4C4] text-[14px] md:text-[16px] lg:text-[18px] font-normal leading-relaxed pb-6 lg:pb-8 max-w-[560px]">
+                            More than 100 building and housing projects that we have built.
+                            The building owner chose us over other contractors in Jakarta,
+                            because our work is different
+                        </p>
+
+                        <a href="#services"
+                            class="self-start text-[14px] lg:text-[16px] font-semibold text-white py-2.5 px-5 lg:py-4 lg:px-9 blue-grad shadow-lg hover:brightness-110 transition-all">
+                            Discover More
+                        </a>
+
+                        <!-- Desktop Stats Row -->
+                        <div class="hidden lg:flex items-center gap-12 pt-14 text-white">
+                            <div>
+                                <h3 class="text-[36px] font-bold leading-none">300<span class="text-[#2387C0]">+</span>
+                                </h3>
+                                <p class="text-[16px] font-semibold text-[#C4C4C4] pt-2 leading-snug">Happy<br>Client
+                                </p>
+                            </div>
+
+                            <div>
+                                <h3 class="text-[36px] font-bold leading-none">900<span class="text-[#2387C0]">+</span>
+                                </h3>
+                                <p class="text-[16px] font-semibold text-[#C4C4C4] pt-2 leading-snug">
+                                    Amazing<br>Projects</p>
+                            </div>
+
+                            <div>
+                                <h3 class="text-[36px] font-bold leading-none">20<span class="text-[#2387C0]">+</span>
+                                </h3>
+                                <p class="text-[16px] font-semibold text-[#C4C4C4] pt-2 leading-snug">
+                                    Award<br>Winning</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Image + Desktop Docked Experience Card -->
+                    <div class="lg:col-span-6 relative">
+                        <!-- Mobile Hero Image -->
+                        <div class="flex justify-end -mt-45 sm:-mt-28 md:-mt-20 lg:hidden">
+                            <img src="Assets/mobile.png" alt="Modern white architectural building"
+                                class="w-[75%] sm:w-[60%] max-w-[420px] object-contain">
+                        </div>
+
+                        <!-- Desktop High-Res Hero Image -->
+                        <div class="hidden lg:flex justify-end">
+                            <img src="Assets/big_hero_image.png" alt="Modern white architectural building"
+                                class="w-full max-w-[600px] xl:max-w-[640px] object-contain ml-auto pointer-events-none select-none">
+                        </div>
+
+                        <!-- Working Experience Card (Mobile Full-Width / Desktop Docked Bottom-Right) -->
+                        <div
+                            class="flex flex-col blue-grad py-5 px-5 lg:py-8 lg:px-8 h-auto text-white lg:absolute lg:bottom-0 lg:right-0 lg:w-[92%] xl:w-[88%] lg:shadow-2xl">
+                            <div class="flex justify-between items-start gap-4">
+                                <div class="flex items-baseline gap-2 lg:flex-col lg:gap-0">
+                                    <div class="text-[36px] lg:text-[32px] font-bold leading-tight">
+                                        25 <span class="text-[20px] lg:text-[18px] font-medium">Years</span>
+                                        <p class="text-[24px] lg:text-[22px] font-semibold -mt-1">Operated</p>
+                                    </div>
+                                </div>
+
+                                <div class="text-[32px] lg:text-[24px] font-bold tracking-tight">Logo</div>
+                            </div>
+
+                            <div class="py-4 lg:pt-4 lg:pb-0">
+                                <p class="text-[15px] lg:text-[14px] font-normal leading-relaxed text-white/95">
+                                    As a trusted general project that has been operating for 25 years, our commitment is
+                                    always to prioritize our client satisfaction.
+                                </p>
+                            </div>
+
+                            <!-- Mobile & Tablet Stats Row -->
+                            <div class="flex justify-between pb-2 lg:hidden">
+                                <div>
+                                    <h3 class="text-[24px] font-bold">300+</h3>
+                                    <p class="text-[12px] font-semibold">Happy <br> Client</p>
+                                </div>
+
+                                <div>
+                                    <h3 class="text-[24px] font-bold">900+</h3>
+                                    <p class="text-[12px] font-semibold">Amazing <br> Projects</p>
+                                </div>
+
+                                <div>
+                                    <h3 class="text-[24px] font-bold">20+</h3>
+                                    <p class="text-[12px] font-semibold">Award <br> Winning</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partner Logos + Services Section -->
+        <section id="services" class="pt-8 lg:pt-16 pb-12 lg:pb-20 bg-white">
+            <div class="max-w-[1200px] mx-auto px-5 lg:px-8">
+                <!-- Trademark Logo Strip -->
+                <div
+                    class="flex gap-8 md:gap-10 items-center overflow-x-auto scrollbar-hide md:justify-between md:overflow-visible pb-8 lg:pb-16">
+                    <div class="min-w-[30%] md:min-w-0 shrink-0">
+                        <img src="Assets/adira.png" alt="Adira Finance"
+                            class="h-8 md:h-10 lg:h-11 w-auto object-contain mx-auto opacity-80 hover:opacity-100 transition-opacity">
+                    </div>
+
+                    <div class="min-w-[30%] md:min-w-0 shrink-0">
+                        <img src="Assets/adhimix.png" alt="Adhimix"
+                            class="h-9 md:h-11 lg:h-12 w-auto object-contain mx-auto opacity-80 hover:opacity-100 transition-opacity">
+                    </div>
+
+                    <div class="min-w-[30%] md:min-w-0 shrink-0">
+                        <img src="Assets/holicm.png" alt="Holcim"
+                            class="h-8 md:h-10 lg:h-11 w-auto object-contain mx-auto opacity-80 hover:opacity-100 transition-opacity">
+                    </div>
+
+                    <div class="min-w-[30%] md:min-w-0 shrink-0">
+                        <img src="Assets/mnc.png" alt="MNC"
+                            class="h-8 md:h-10 lg:h-11 w-auto object-contain mx-auto opacity-80 hover:opacity-100 transition-opacity">
+                    </div>
+
+                    <div class="min-w-[30%] md:min-w-0 shrink-0">
+                        <img src="Assets/Telkomsel .png" alt="Telkomsel"
+                            class="h-10 md:h-12 lg:h-14 w-auto object-contain mx-auto opacity-80 hover:opacity-100 transition-opacity">
+                    </div>
+                </div>
+
+                <!-- Our Services Header -->
+                <div
+                    class="flex flex-col items-center text-center lg:flex-row lg:items-end lg:justify-between lg:text-left py-6 lg:pb-12 gap-4 lg:gap-12">
+                    <h2 class="text-[24px] md:text-[34px] lg:text-[46px] font-semibold leading-tight text-[#242527]">
+                        Our Excellent <br class="hidden lg:inline"> Services
+                    </h2>
+                    <p
+                        class="text-[#737373] text-[14px] md:text-[16px] lg:text-[18px] font-medium leading-relaxed lg:max-w-[540px]">
+                        Check out our best service you can possibly orders in building your company and don't forget to
+                        ask via our email or our customer service if you are interested in using our services
+                    </p>
+                </div>
+
+                <!-- Services Cards -->
+                <div
+                    class="flex gap-5 overflow-x-auto scrollbar-hide md:grid md:grid-cols-3 md:gap-8 md:overflow-visible pt-2">
+                    <article class="flex flex-col gap-3 min-w-[260px] md:min-w-0 group">
+                        <div class="shadow-md overflow-hidden bg-white">
+                            <img src="Assets/industrial.png" alt="Industrial building project"
+                                class="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <h3 class="text-[20px] lg:text-[28px] font-semibold pt-2 text-[#242527]">Industrial</h3>
+                        <p class="text-[#737373] text-[14px] lg:text-[16px] leading-relaxed">
+                            Industrial development is our main line of business. We do Factory Construction, Warehouse
+                            and others
+                        </p>
+                    </article>
+
+                    <article class="flex flex-col gap-3 min-w-[260px] md:min-w-0 group">
+                        <div class="shadow-md overflow-hidden bg-white">
+                            <img src="Assets/Commerical.png" alt="Commercial building project"
+                                class="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <h3 class="text-[20px] lg:text-[28px] font-semibold pt-2 text-[#242527]">Commercial</h3>
+                        <p class="text-[#737373] text-[14px] lg:text-[16px] leading-relaxed">
+                            Our experience building in the Commercial field includes Showrooms, Supermalls and Office
+                            Buildings
+                        </p>
+                    </article>
+
+                    <article class="flex flex-col gap-3 min-w-[260px] md:min-w-0 group">
+                        <div class="shadow-md overflow-hidden bg-white">
+                            <img src="Assets/Residental.png" alt="Residential building project"
+                                class="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <h3 class="text-[20px] lg:text-[28px] font-semibold pt-2 text-[#242527]">Residential</h3>
+                        <p class="text-[#737373] text-[14px] lg:text-[16px] leading-relaxed">
+                            Residential development is the beginning that has shaped us to this day. Our development
+                            includes Houses &amp; Apartments
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- What Makes Us Different -->
+        <section class="py-10 lg:py-20 bg-white">
+            <div class="max-w-[1200px] mx-auto px-5 lg:px-8">
+                <div class="h-1 lg:h-2 w-[90px] blue-grad"></div>
+
+                <div class="pt-5 lg:flex lg:justify-between lg:items-start lg:gap-12">
+                    <h2 class="text-[24px] md:text-[34px] lg:text-[46px] font-semibold leading-tight text-[#242527]">
+                        What Make Us <br> Different?
+                    </h2>
+
+                    <p
+                        class="text-[#737373] text-[14px] md:text-[16px] lg:text-[18px] font-medium pt-3 lg:pt-0 leading-relaxed lg:max-w-[540px]">
+                        Check out our best service you can possibly orders in building your company and don't forget to
+                        ask via our email or our customer service if you are interested in using our services
+                    </p>
+                </div>
+
+                <!-- 4 Features Grid -->
+                <div
+                    class="flex flex-col gap-8 items-center text-center sm:grid sm:grid-cols-2 sm:items-start sm:text-left lg:grid-cols-4 lg:gap-8 mt-10 lg:mt-16">
+                    <div class="flex flex-col max-w-[260px] sm:max-w-none items-center sm:items-start">
+                        <img src="Assets/experience.png" alt="Experienced icon" class="w-20 h-20 lg:w-24 lg:h-24">
+                        <h3 class="text-[22px] lg:text-[24px] font-semibold pt-5 text-[#242527]">Experienced</h3>
+                        <p class="text-[#737373] text-[14px] lg:text-[16px] font-normal pt-2 leading-relaxed">
+                            Our experience of 25 years of building and making achievements in the world of development
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col max-w-[260px] sm:max-w-none items-center sm:items-start">
+                        <img src="Assets/price.png" alt="Competitive Price icon" class="w-20 h-20 lg:w-24 lg:h-24">
+                        <h3 class="text-[22px] lg:text-[24px] font-semibold pt-5 text-[#242527]">Competitive Price</h3>
+                        <p class="text-[#737373] text-[14px] lg:text-[16px] font-normal pt-2 leading-relaxed">
+                            The prices we offer you are very competitive without reducing the quality of the company's
+                            work in the slightest
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col max-w-[260px] sm:max-w-none items-center sm:items-start">
+                        <img src="Assets/time.png" alt="On Time icon" class="w-20 h-20 lg:w-24 lg:h-24">
+                        <h3 class="text-[22px] lg:text-[24px] font-semibold pt-5 text-[#242527]">On Time</h3>
+                        <p class="text-[#737373] text-[14px] lg:text-[16px] font-normal pt-2 leading-relaxed">
+                            We prioritize the quality of our work and finish it on time
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col max-w-[260px] sm:max-w-none items-center sm:items-start">
+                        <img src="Assets/material.png" alt="Best Materials icon" class="w-20 h-20 lg:w-24 lg:h-24">
+                        <h3 class="text-[22px] lg:text-[24px] font-semibold pt-5 text-[#242527]">Best Materials</h3>
+                        <p class="text-[#737373] text-[14px] lg:text-[16px] font-normal pt-2 leading-relaxed">
+                            The material determines the building itself so we recommend that you use the best &amp;
+                            quality materials in its class.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Owner Card Russell & Architecture Team -->
+        <section id="team" class="py-10 lg:py-20 bg-white">
+            <div class="max-w-[1200px] mx-auto px-5 lg:px-8">
+                <div class="lg:grid lg:grid-cols-12 lg:items-center lg:gap-12">
+                    <!-- Image + Overlapping Dianne Russell Card -->
+                    <div class="lg:col-span-6 flex flex-col items-center justify-center relative pt-6 lg:pt-0">
+                        <div class="w-full lg:pr-20">
+                            <img src="Assets/Rusel home.png" alt="Modern architecture showcase"
+                                class="w-full max-w-[460px] mx-auto lg:mx-0 object-cover">
+                        </div>
+
+                        <div
+                            class="flex flex-col items-center w-[250px] lg:w-[270px] h-auto black-grad -mt-20 sm:-mt-24 lg:mt-0 lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2 py-6 px-5 text-white text-center shadow-2xl">
+                            <img src="Assets/Russel.png" alt="Dianne Russell" class="w-20 h-20 rounded-full pb-2 object-cover">
+                            <h3 class="text-[22px] font-semibold pt-2">Dianne Russell</h3>
+                            <p class="text-[#C4C4C4] text-[14px] font-normal pt-2 leading-relaxed">
+                                More than 20 years of experience in the field of architecture and has worked on projects
+                                up to 100+
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right Content Column -->
+                    <div class="lg:col-span-6 pt-12 lg:pt-0 lg:pl-6">
+                        <h2
+                            class="text-[24px] md:text-[34px] lg:text-[46px] font-semibold leading-tight text-[#242527]">
+                            Meet and talk with <br> our best architecture
+                        </h2>
+
+                        <p class="text-[#737373] text-[14px] md:text-[16px] lg:text-[18px] font-normal pt-4 leading-relaxed">
+                            All our teams are professional and competent in their fields and will help you realize your
+                            dream building with the excellent result.
+                        </p>
+
+                        <div class="flex flex-wrap justify-between sm:justify-start items-center gap-6 lg:gap-10 pt-8">
+                            <a href="#contact"
+                                class="text-[14px] lg:text-[16px] font-semibold text-white py-2.5 px-5 lg:py-4 lg:px-8 blue-grad shadow-md hover:brightness-110 transition-all">
+                                See all team
+                            </a>
+
+                            <a href="#about"
+                                class="flex items-center gap-3 text-[16px] lg:text-[18px] font-semibold text-[#242527] hover:text-[#0A72AD] group transition-colors">
+                                <span>How it works</span>
+                                <img src="Assets/arrow.svg" alt=""
+                                    class="w-6 group-hover:translate-x-1 transition-transform">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Story -->
+        <section id="about" class="py-12 lg:py-20 bg-white">
+            <div class="max-w-[1200px] mx-auto px-5 lg:px-8">
+                <div class="lg:grid lg:grid-cols-12 lg:items-center lg:gap-14">
+                    <div class="lg:col-span-6 lg:order-2">
+                        <div class="p-2 lg:p-3 bg-white shadow-xl">
+                            <img src="Assets/story.png" alt="PT. Wahana Cipta building facade"
+                                class="w-full object-cover">
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 lg:order-1 pt-6 lg:pt-0">
+                        <h2
+                            class="text-[24px] md:text-[34px] lg:text-[46px] font-semibold leading-tight text-[#242527]">
+                            Our Story <br> Who We Are
+                        </h2>
+
+                        <p
+                            class="text-[#737373] text-[14px] md:text-[16px] lg:text-[18px] font-normal pt-4 lg:pt-6 leading-relaxed">
+                            Established in 1992, PT. Wahana Cipta operates as a General Contracting company with a
+                            footprint that we have planted throughout Indonesia. Initially, we focused on construction
+                            in the field of residential housing development in Jakarta. As the company grows, now we are
+                            present as a reliable...
+                        </p>
+
+                        <div class="pt-6 lg:pt-8">
+                            <a href="#news"
+                                class="inline-block text-[14px] lg:text-[16px] font-semibold text-white py-2.5 px-5 lg:py-4 lg:px-8 blue-grad shadow-md hover:brightness-110 transition-all">
+                                See more
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News and Updates -->
+        <section id="news" class="py-12 lg:py-20 bg-white">
+            <div class="max-w-[1200px] mx-auto px-5 lg:px-8">
+                <h2 class="text-[24px] md:text-[34px] lg:text-[46px] font-semibold text-[#242527]">News &amp; Updates
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 pt-8 lg:pt-12">
+                    <article class="flex flex-col group">
+                        <div class="overflow-hidden shadow-md bg-white">
+                            <img src="Assets/paint.png" alt="Epoxy paint flooring"
+                                class="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+
+                        <div class="flex gap-5 pt-4 items-start">
+                            <div class="flex flex-col leading-none shrink-0 text-[#242527]">
+                                <span class="text-[28px] font-semibold">12</span>
+                                <span class="text-[14px] font-semibold text-right pt-1">Jan</span>
+                            </div>
+
+                            <h3 class="text-[16px] lg:text-[18px] font-semibold text-[#242527] leading-snug">
+                                Elements of Content in Epoxy Paint
+                            </h3>
+                        </div>
+
+                        <p class="text-[#737373] text-[14px] lg:text-[16px] pt-4 leading-relaxed">
+                            Epoxy paint and epoxy floor contractor. Have you heard the two terms? And what does that
+                            have to do with the construction of existing buildings? Epoxy itself is included in the
+                            type of resin...
+                            <a href="#news" class="text-[#0A72AD] font-medium hover:underline">Read more</a>
+                        </p>
+                    </article>
+
+                    <article class="flex flex-col group">
+                        <div class="overflow-hidden shadow-md bg-white">
+                            <img src="Assets/paint-2.png" alt="Warehouse planning and construction"
+                                class="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+
+                        <div class="flex gap-5 pt-4 items-start">
+                            <div class="flex flex-col leading-none shrink-0 text-[#242527]">
+                                <span class="text-[28px] font-semibold">12</span>
+                                <span class="text-[14px] font-semibold text-right pt-1">Jan</span>
+                            </div>
+
+                            <h3 class="text-[16px] lg:text-[18px] font-semibold text-[#242527] leading-snug">
+                                5 Right Steps in Warehouse Planning and Construction
+                            </h3>
+                        </div>
+
+                        <p class="text-[#737373] text-[14px] lg:text-[16px] pt-4 leading-relaxed">
+                            Planning the construction of a warehouse for both industrial, personal and other goods
+                            storage must be done carefully. When the planning is done properly, the construction is...
+                            <a href="#news" class="text-[#0A72AD] font-medium hover:underline">Read more</a>
+                        </p>
+                    </article>
+
+                    <article class="flex flex-col group">
+                        <div class="overflow-hidden shadow-md bg-white">
+                            <img src="Assets/paint-3.png" alt="Type 45 residential house"
+                                class="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+
+                        <div class="flex gap-5 pt-4 items-start">
+                            <div class="flex flex-col leading-none shrink-0 text-[#242527]">
+                                <span class="text-[28px] font-semibold">12</span>
+                                <span class="text-[14px] font-semibold text-right pt-1">Jan</span>
+                            </div>
+
+                            <h3 class="text-[16px] lg:text-[18px] font-semibold text-[#242527] leading-snug">
+                                The Right Solution to Build a Sturdy Type 45 House
+                            </h3>
+                        </div>
+
+                        <p class="text-[#737373] text-[14px] lg:text-[16px] pt-4 leading-relaxed">
+                            Having a solid home is certainly everyone's dream. How not, the house is a place where the
+                            residents can rest and take shelter from the bad weather...
+                            <a href="#news" class="text-[#0A72AD] font-medium hover:underline">Read more</a>
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Collection Best Project -->
+        <section id="portfolio" class="py-12 lg:py-20 bg-white">
+            <div class="max-w-[1200px] mx-auto px-5 lg:px-8">
+                <h2 class="text-[24px] md:text-[34px] lg:text-[46px] font-semibold leading-tight text-[#242527]">
+                    Our Collection <br> Best Project
+                </h2>
+
+                <div class="pt-8 lg:pt-12 grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-6">
+                    <div class="overflow-hidden shadow-md group relative">
+                        <img src="Assets/project1.png" alt="Architectural project 1"
+                            class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="overflow-hidden shadow-md group relative">
+                        <img src="Assets/project2.png" alt="Architectural project 2"
+                            class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="overflow-hidden shadow-md group relative">
+                        <img src="Assets/project3.png" alt="Architectural project 3"
+                            class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="overflow-hidden shadow-md group relative">
+                        <img src="Assets/project4.png" alt="Architectural project 4"
+                            class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="black-grad mt-12 lg:mt-20 py-10 lg:py-16 text-white">
+        <div class="max-w-[1200px] mx-auto px-5 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:justify-between gap-10 lg:gap-16">
+                <div class="flex flex-col gap-5 text-left lg:max-w-[460px]">
+                    <h3 class="text-[20px] lg:text-[24px] font-bold">Logo</h3>
+                    <p class="text-[14px] lg:text-[16px] text-[#C4C4C4] leading-relaxed">
+                        is a general contractor company based in Jakarta. More than 25 years of experience in building
+                        and carving out Indonesia's development.
+                    </p>
+                    <img src="Assets/social-media-icon.png" alt="Social media links" class="w-48 lg:w-52 pt-2">
+                </div>
+
+                <div class="flex gap-16 sm:gap-24 lg:gap-28">
+                    <div>
+                        <h3 class="text-[16px] lg:text-[18px] font-semibold">Company</h3>
+                        <ul class="text-[14px] lg:text-[16px] text-[#C4C4C4] mt-4 space-y-3">
+                            <li><a href="#about" class="hover:text-white transition-colors">About</a></li>
+                            <li><a href="#team" class="hover:text-white transition-colors">How it Works</a></li>
+                            <li><a href="#contact" class="hover:text-white transition-colors">Terms</a></li>
+                            <li><a href="#contact" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-[16px] lg:text-[18px] font-semibold">More</h3>
+                        <ul class="text-[14px] lg:text-[16px] text-[#C4C4C4] mt-4 space-y-3">
+                            <li><a href="#news" class="hover:text-white transition-colors">Documentation</a></li>
+                            <li><a href="#portfolio" class="hover:text-white transition-colors">License</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (menuToggle && mobileMenu) {
+            menuToggle.addEventListener('click', () => {
+                const isOpen = !mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', isOpen);
+                mobileMenu.classList.toggle('flex', !isOpen);
+                menuToggle.setAttribute('aria-expanded', String(!isOpen));
+            });
+
+            mobileMenu.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('flex');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+        }
+    </script>
+</body>
+
+</html>
